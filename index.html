@@ -1,594 +1,710 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Contact</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <title>Contact — Nebula Dhital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #0e0e0e;
-      --surface: #161616;
-      --border: #2a2a2a;
-      --border-focus: #c8a96e;
+      --bg: #f5f3ef;
+      --bg2: #eceae4;
+      --surface: #ffffff;
+      --border: #d8d4cc;
+      --text: #1a1814;
+      --text-sub: #5c5852;
+      --text-muted: #9a958d;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --accent-dim: #93c5fd;
+      --tag-bg: #e8e4dc;
+      --tag-text: #3d3a34;
+      --shadow: 0 2px 12px rgba(0,0,0,0.07);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+      --radius: 12px;
+      --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+    [data-theme="dark"] {
+      --bg: #111110;
+      --bg2: #181715;
+      --surface: #1f1e1c;
+      --border: #2e2c29;
       --text: #f0ece4;
-      --muted: #6b6560;
-      --accent: #c8a96e;
-      --accent-dim: rgba(200, 169, 110, 0.12);
-      --error: #e07070;
-      --success: #7ec8a0;
-      --radius: 2px;
+      --text-sub: #a09b92;
+      --text-muted: #5c5852;
+      --accent: #60a5fa;
+      --accent-light: #1e3a5f;
+      --accent-dim: #3b82f6;
+      --tag-bg: #2a2825;
+      --tag-text: #c5bfb5;
+      --shadow: 0 2px 12px rgba(0,0,0,0.35);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.45);
     }
 
-    html, body {
-      height: 100%;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'DM Mono', monospace;
-      overflow-x: hidden;
-    }
-
-    /* Ambient background */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(200,169,110,0.06) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 40% at 80% 10%, rgba(200,169,110,0.04) 0%, transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Grain overlay */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: -50%;
-      width: 200%;
-      height: 200%;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      opacity: 0.35;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .page {
-      position: relative;
-      z-index: 1;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      transition: background var(--transition), color var(--transition);
       min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 40px;
     }
 
-    /* LEFT PANEL */
-    .left {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 80px 60px 80px 0;
-      border-right: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      height: 100vh;
+    /* NAV — identical to homepage */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 64px);
+      height: 60px;
+      transition: background var(--transition), border-color var(--transition);
     }
-
-    .eyebrow {
-      font-family: 'DM Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 28px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .nav-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem; color: var(--text); text-decoration: none;
     }
-
-    .eyebrow::before {
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      font-size: 0.83rem; font-weight: 500; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--text-sub);
+      text-decoration: none; transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a.active { color: var(--accent); }
+    .theme-toggle {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 100px; width: 48px; height: 26px;
+      cursor: pointer; position: relative;
+      transition: background var(--transition), border-color var(--transition);
+      flex-shrink: 0; outline: none;
+    }
+    .theme-toggle:focus-visible { box-shadow: 0 0 0 3px var(--accent-dim); }
+    .theme-toggle::after {
       content: '';
-      display: block;
-      width: 28px;
-      height: 1px;
-      background: var(--accent);
+      position: absolute; top: 3px; left: 3px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--text);
+      transition: transform var(--transition), background var(--transition);
+    }
+    [data-theme="dark"] .theme-toggle::after { transform: translateX(22px); }
+
+    /* PAGE */
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 64px) 80px;
     }
 
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(52px, 6vw, 76px);
-      font-weight: 300;
-      line-height: 1.0;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 28px;
-    }
-
-    h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .tagline {
-      font-size: 12px;
-      line-height: 1.8;
-      color: var(--muted);
-      max-width: 300px;
-      margin-bottom: 48px;
-    }
-
-    .contact-info {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .info-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-
-    .info-item span:first-child {
-      color: var(--accent);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      min-width: 60px;
-    }
-
-    .divider-h {
-      width: 40px;
-      height: 1px;
-      background: var(--border);
-      margin: 32px 0;
-    }
-
-    /* RIGHT PANEL */
-    .right {
-      padding: 80px 0 80px 60px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .form-header {
+    /* PAGE HEADER */
+    .page-header {
       margin-bottom: 40px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .page-eyebrow {
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+    }
+    .page-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.1; letter-spacing: -0.01em;
+      color: var(--text); margin-bottom: 12px;
+    }
+    .page-desc {
+      font-size: 0.95rem; color: var(--text-sub);
+      max-width: 480px; line-height: 1.75;
     }
 
-    .form-header p {
-      font-size: 10px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--muted);
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
-    .form-grid {
+    /* GRID */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 28px;
+      align-items: start;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    /* SECTION TITLE — same as homepage */
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem; color: var(--text); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+      transition: background var(--transition);
+    }
+
+    /* FORM CARD */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      gap: 16px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      opacity: 0;
-      transform: translateY(16px);
-      animation: fadeUp 0.5s ease forwards;
+      gap: 6px;
+      margin-bottom: 18px;
     }
 
-    .field:nth-child(1) { animation-delay: 0.05s; }
-    .field:nth-child(2) { animation-delay: 0.10s; }
-    .field:nth-child(3) { animation-delay: 0.15s; }
-    .field:nth-child(4) { animation-delay: 0.20s; }
-    .field:nth-child(5) { animation-delay: 0.25s; }
-    .field:nth-child(6) { animation-delay: 0.30s; }
-
-    .field.full { grid-column: 1 / -1; }
-
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .field:last-child { margin-bottom: 0; }
 
     label {
-      font-size: 9px;
-      letter-spacing: 0.3em;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--text-sub);
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    label .req {
-      color: var(--accent);
-      font-size: 14px;
-      line-height: 1;
+    label .opt {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     input, textarea {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 8px;
       color: var(--text);
-      font-family: 'DM Mono', monospace;
-      font-size: 13px;
-      padding: 14px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      padding: 10px 14px;
       outline: none;
-      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
       width: 100%;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
       -webkit-appearance: none;
     }
 
     input::placeholder, textarea::placeholder {
-      color: #3a3a3a;
+      color: var(--text-muted);
     }
 
     input:focus, textarea:focus {
-      border-color: var(--accent);
-      background: var(--accent-dim);
-      box-shadow: 0 0 0 3px rgba(200,169,110,0.06);
+      border-color: var(--accent-dim);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-light);
     }
 
-    input.error, textarea.error {
-      border-color: var(--error);
+    input.has-error, textarea.has-error {
+      border-color: #fca5a5;
+      background: #fff5f5;
+      box-shadow: 0 0 0 3px #fee2e2;
+    }
+
+    [data-theme="dark"] input.has-error,
+    [data-theme="dark"] textarea.has-error {
+      background: #2a1a1a;
+      box-shadow: 0 0 0 3px rgba(248,113,113,0.12);
     }
 
     textarea {
       resize: none;
-      height: 140px;
+      height: 120px;
       line-height: 1.7;
     }
 
+    .field-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 16px;
+    }
+
     .field-error {
-      font-size: 10px;
-      color: var(--error);
-      letter-spacing: 0.05em;
-      min-height: 14px;
+      font-size: 0.75rem;
+      color: #ef4444;
+      font-weight: 500;
     }
 
     .char-count {
-      font-size: 9px;
-      color: var(--muted);
-      text-align: right;
-      letter-spacing: 0.1em;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-left: auto;
     }
 
-    .submit-row {
+    /* FORM FOOTER */
+    .form-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 8px;
-      gap: 20px;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      margin-top: 6px;
+      transition: border-color var(--transition);
     }
 
-    button[type="submit"] {
+    .status-msg {
+      font-size: 0.82rem;
+      flex: 1;
+      line-height: 1.5;
+      color: transparent;
+    }
+    .status-msg.error   { color: #ef4444; }
+    .status-msg.success { color: #16a34a; }
+    [data-theme="dark"] .status-msg.success { color: #4ade80; }
+
+    /* SUBMIT BUTTON — matches homepage chip/pill style */
+    .submit-btn {
       background: var(--accent);
-      color: #0e0e0e;
+      color: #ffffff;
       border: none;
-      border-radius: var(--radius);
-      font-family: 'DM Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      padding: 16px 36px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.83rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 10px 24px;
       cursor: pointer;
-      transition: opacity 0.2s, transform 0.2s;
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    button[type="submit"]:hover:not(:disabled) {
-      opacity: 0.88;
-      transform: translateY(-1px);
-    }
-
-    button[type="submit"]:active:not(:disabled) {
-      transform: translateY(0);
-    }
-
-    button[type="submit"]:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-inner {
       display: flex;
       align-items: center;
-      gap: 10px;
-      transition: opacity 0.2s;
+      gap: 8px;
+      flex-shrink: 0;
+      transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
     }
 
+    .submit-btn:hover:not(:disabled) {
+      opacity: 0.88;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    .submit-btn:active:not(:disabled) { transform: translateY(0); }
+    .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
     .spinner {
-      width: 12px;
-      height: 12px;
-      border: 1.5px solid rgba(0,0,0,0.3);
-      border-top-color: #0e0e0e;
+      width: 13px; height: 13px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
       border-radius: 50%;
-      animation: spin 0.7s linear infinite;
+      animation: spin 0.65s linear infinite;
       display: none;
     }
+
+    .submit-btn.loading .spinner   { display: block; }
+    .submit-btn.loading .btn-label { opacity: 0.7; }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    button.loading .spinner { display: block; }
-    button.loading .btn-text { opacity: 0.6; }
-
-    .status-msg {
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      line-height: 1.6;
-      flex: 1;
-      min-height: 20px;
-    }
-
-    .status-msg.success { color: var(--success); }
-    .status-msg.error   { color: var(--error); }
-
-    /* Success state overlay on form */
-    .success-overlay {
+    /* SUCCESS STATE */
+    .success-state {
       display: none;
       flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 16px;
-      padding: 40px 0;
+      gap: 14px;
+      padding: 8px 0 4px;
     }
+    .success-state.show { display: flex; }
 
-    .success-overlay.show { display: flex; }
-
-    .check-icon {
-      width: 48px;
-      height: 48px;
-      border: 1px solid var(--success);
-      border-radius: 50%;
-      display: flex;
+    .success-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      color: var(--success);
-      font-size: 20px;
-      animation: scaleIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+      gap: 7px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      width: fit-content;
+      animation: fadeUp 0.35s ease;
     }
 
-    @keyframes scaleIn {
-      from { transform: scale(0); opacity: 0; }
-      to   { transform: scale(1); opacity: 1; }
-    }
-
-    .success-overlay h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 300;
+    .success-state h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
       color: var(--text);
     }
 
-    .success-overlay p {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.8;
+    .success-state p {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      line-height: 1.7;
     }
 
     .reset-btn {
-      background: none;
+      background: var(--bg2);
       border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: 'DM Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      padding: 10px 20px;
+      border-radius: 100px;
+      color: var(--text-sub);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 9px 20px;
       cursor: pointer;
+      width: fit-content;
+      margin-top: 4px;
+      transition: border-color var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+    .reset-btn:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow); }
+
+    /* SIDEBAR */
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+    /* INFO CARD — same as skill-card on homepage */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-top: 8px;
-      transition: border-color 0.2s, color 0.2s;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      transition: border-color var(--transition), box-shadow var(--transition);
     }
 
-    .reset-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    .info-card-title {
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--accent); margin-bottom: 14px;
     }
+
+    .info-rows { display: flex; flex-direction: column; gap: 12px; }
+
+    .info-item { display: flex; flex-direction: column; gap: 2px; }
+
+    .info-key {
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--text-muted);
+    }
+
+    .info-val {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .info-val a {
+      color: var(--text-sub);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .info-val a:hover { color: var(--accent); }
+
+    /* TAGS — identical to homepage .tag */
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag {
+      background: var(--tag-bg); color: var(--tag-text);
+      font-size: 0.75rem; font-weight: 500;
+      padding: 3px 9px; border-radius: 6px;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* STATUS DOT */
+    .status-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      margin-right: 5px;
+      vertical-align: middle;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    [data-theme="dark"] .status-dot { background: #4ade80; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(22,163,74,0.4); }
+      50%       { opacity: 0.7; box-shadow: 0 0 0 4px rgba(22,163,74,0); }
+    }
+
+    /* CONTACT CHIPS — same as hero */
+    .contact-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 100px;
+      background: var(--bg2); border: 1px solid var(--border);
+      color: var(--text-sub); text-decoration: none;
+      font-size: 0.82rem; font-weight: 500;
+      transition: border-color var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+    .contact-chip:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow); }
+    .contact-chip svg { width: 13px; height: 13px; stroke: currentColor; fill: none; flex-shrink: 0; stroke-width: 1.8; }
+
+    /* FLOATING AI BUTTON — same as homepage */
+    .ai-floating-btn {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 1000;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 24px;
+      font-size: 0.88rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+    .ai-floating-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(37,99,235,0.4);
+      background: #1e40af;
+    }
+    .ai-floating-btn svg { width: 18px; height: 18px; }
+    [data-theme="dark"] .ai-floating-btn { background: #60a5fa; color: #111110; }
+    [data-theme="dark"] .ai-floating-btn:hover { background: #93c5fd; }
+
+    /* FOOTER — identical */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px clamp(20px, 5vw, 64px);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+      transition: border-color var(--transition);
+    }
+    footer p { font-size: 0.8rem; color: var(--text-muted); }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
 
     /* RESPONSIVE */
-    @media (max-width: 768px) {
-      .page {
-        grid-template-columns: 1fr;
-        padding: 0 24px;
-      }
-
-      .left {
-        position: static;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 60px 0 40px;
-      }
-
-      .right {
-        padding: 40px 0 60px;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .field.full { grid-column: 1; }
+    @media (max-width: 680px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .nav-links a:not(.active):not(:last-of-type) { display: none; }
     }
   </style>
 </head>
 <body>
 
+<nav>
+  <a class="nav-brand" href="https://nebuladhital.com.np">Nebula Dhital</a>
+  <div class="nav-links">
+    <a href="https://nebuladhital.com.np/#skills">Skills</a>
+    <a href="https://nebuladhital.com.np/#experience">Experience</a>
+    <a href="https://nebuladhital.com.np/#education">Education</a>
+    <a href="#" class="active">Contact</a>
+    <button class="theme-toggle" id="toggleBtn" aria-label="Toggle dark mode"></button>
+  </div>
+</nav>
+
 <div class="page">
 
-  <!-- LEFT -->
-  <aside class="left">
-    <div class="eyebrow">Get in Touch</div>
-    <h1>Let's<br/><em>talk.</em></h1>
-    <p class="tagline">
-      Have a project in mind, a question, or just want to say hello?
-      Fill in the form and I'll get back to you.
-    </p>
-    <div class="divider-h"></div>
-    <div class="contact-info">
-      <div class="info-item">
-        <span>Email</span>
-        <span>myselfnebuladhital@gmail.com</span>
-      </div>
-      <div class="info-item">
-        <span>Based</span>
-        <span>Kathmandu, Nepal</span>
-      </div>
-      <div class="info-item">
-        <span>Reply</span>
-        <span>Within 24 hours</span>
-      </div>
-    </div>
-  </aside>
+  <div class="page-header">
+    <p class="page-eyebrow">Get in Touch</p>
+    <h1 class="page-title">Contact</h1>
+    <p class="page-desc">Have a project, opportunity, or question? Fill in the form and I'll get back to you within 24 hours.</p>
+  </div>
 
-  <!-- RIGHT -->
-  <main class="right">
-    <div class="form-header">
-      <p>Send a message</p>
-    </div>
+  <div class="contact-grid">
 
     <!-- FORM -->
-    <form id="contactForm" novalidate>
-      <div class="form-grid">
+    <div class="form-card">
+      <h2 class="section-title">Send a message</h2>
 
-        <div class="field">
-          <label for="name">Name <span class="req">*</span></label>
-          <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name"/>
-          <span class="field-error" id="nameErr"></span>
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name"/>
+            <div class="field-meta"><span class="field-error" id="nameErr"></span></div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email"/>
+            <div class="field-meta"><span class="field-error" id="emailErr"></span></div>
+          </div>
         </div>
 
         <div class="field">
-          <label for="email">Email <span class="req">*</span></label>
-          <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email"/>
-          <span class="field-error" id="emailErr"></span>
-        </div>
-
-        <div class="field full">
-          <label for="phone">Phone</label>
+          <label for="phone">Phone <span class="opt">(optional)</span></label>
           <input type="tel" id="phone" name="phone" placeholder="+977 98XXXXXXXX" autocomplete="tel"/>
-          <span class="field-error" id="phoneErr"></span>
+          <div class="field-meta"><span class="field-error" id="phoneErr"></span></div>
         </div>
 
-        <div class="field full">
-          <label for="message">Message <span class="req">*</span></label>
-          <textarea id="message" name="message" placeholder="Tell me what's on your mind…" maxlength="1000"></textarea>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="What's on your mind?" maxlength="1000"></textarea>
+          <div class="field-meta">
             <span class="field-error" id="messageErr"></span>
             <span class="char-count" id="charCount">0 / 1000</span>
           </div>
         </div>
 
-        <div class="field full">
-          <div class="submit-row">
-            <span class="status-msg" id="statusMsg"></span>
-            <button type="submit" id="submitBtn">
-              <div class="btn-inner">
-                <div class="spinner"></div>
-                <span class="btn-text">Send Message</span>
-              </div>
-            </button>
-          </div>
+        <div class="form-footer">
+          <span class="status-msg" id="statusMsg"></span>
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <div class="spinner"></div>
+            <span class="btn-label">Send Message</span>
+          </button>
         </div>
+      </form>
 
+      <div class="success-state" id="successState">
+        <div class="success-pill">✓ &nbsp;Message delivered</div>
+        <h3>Thanks for reaching out.</h3>
+        <p>I'll reply to your email within 24 hours.</p>
+        <button class="reset-btn" id="resetBtn">← Send another message</button>
       </div>
-    </form>
-
-    <!-- SUCCESS OVERLAY -->
-    <div class="success-overlay" id="successOverlay">
-      <div class="check-icon">✓</div>
-      <h3>Message sent.</h3>
-      <p>Thanks for reaching out. I'll be in touch<br/>within 24 hours.</p>
-      <button class="reset-btn" id="resetBtn">← Send another</button>
     </div>
 
-  </main>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="info-card">
+        <div class="info-card-title">Contact Info</div>
+        <div class="info-rows">
+          <div class="info-item">
+            <span class="info-key">Email</span>
+            <span class="info-val">
+              <a class="contact-chip" href="mailto:myselfnebuladhital@gmail.com" style="padding:5px 12px; font-size:0.78rem;">
+                <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+                myselfnebuladhital@gmail.com
+              </a>
+            </span>
+          </div>
+          <div class="info-item">
+            <span class="info-key">Phone</span>
+            <span class="info-val">
+              <a class="contact-chip" href="tel:+9779843198415" style="padding:5px 12px; font-size:0.78rem;">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                +977 9843198415
+              </a>
+            </span>
+          </div>
+          <div class="info-item">
+            <span class="info-key">LinkedIn</span>
+            <span class="info-val">
+              <a class="contact-chip" href="https://www.linkedin.com/in/nebula-dhital-3ba703314" target="_blank" rel="noopener" style="padding:5px 12px; font-size:0.78rem;">
+                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                nebula-dhital
+              </a>
+            </span>
+          </div>
+          <div class="info-item">
+            <span class="info-key">Location</span>
+            <span class="info-val" style="padding-left:2px;">Kathmandu, Nepal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">Availability</div>
+        <div class="info-rows">
+          <div class="info-item">
+            <span class="info-key">Status</span>
+            <span class="info-val"><span class="status-dot"></span>Open to opportunities</span>
+          </div>
+          <div class="info-item">
+            <span class="info-key">Response</span>
+            <span class="info-val">Within 24 hours</span>
+          </div>
+          <div class="info-item">
+            <span class="info-key">Roles</span>
+            <div class="tags">
+              <span class="tag">QA Engineer</span>
+              <span class="tag">Automation</span>
+              <span class="tag">API Testing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
 </div>
+
+<footer>
+  <p>Nebula Dhital — Software QA Engineer, Kathmandu, Nepal</p>
+  <p><a href="mailto:myselfnebuladhital@gmail.com">myselfnebuladhital@gmail.com</a></p>
+</footer>
+
+<!-- Nebula's AI Floating Button -->
+<a href="https://chat.nebuladhital.com.np" target="_blank" rel="noopener" class="ai-floating-btn">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+  </svg>
+  Nebula's AI
+</a>
 
 <script>
   const WORKER_URL = "https://little-pine-00f8.dhitalnebula.workers.dev/";
 
-  const form       = document.getElementById("contactForm");
-  const submitBtn  = document.getElementById("submitBtn");
-  const statusMsg  = document.getElementById("statusMsg");
-  const charCount  = document.getElementById("charCount");
-  const msgArea    = document.getElementById("message");
-  const successOverlay = document.getElementById("successOverlay");
-  const resetBtn   = document.getElementById("resetBtn");
+  // Theme toggle
+  const btn  = document.getElementById('toggleBtn');
+  const html = document.documentElement;
+  const saved = localStorage.getItem('nd-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  else if (window.matchMedia('(prefers-color-scheme: dark)').matches) html.setAttribute('data-theme', 'dark');
+  btn.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('nd-theme', next);
+  });
 
-  // Char counter
+  // Form logic
+  const form         = document.getElementById("contactForm");
+  const submitBtn    = document.getElementById("submitBtn");
+  const statusMsg    = document.getElementById("statusMsg");
+  const msgArea      = document.getElementById("message");
+  const charCount    = document.getElementById("charCount");
+  const successState = document.getElementById("successState");
+  const resetBtn     = document.getElementById("resetBtn");
+
   msgArea.addEventListener("input", () => {
     const len = msgArea.value.length;
     charCount.textContent = `${len} / 1000`;
-    charCount.style.color = len > 900 ? "var(--error)" : "var(--muted)";
+    charCount.style.color = len > 900 ? "#ef4444" : "";
   });
 
-  // Clear error on input
   ["name","email","phone","message"].forEach(id => {
-    const el = document.getElementById(id);
-    el.addEventListener("input", () => {
-      el.classList.remove("error");
+    document.getElementById(id).addEventListener("input", () => {
+      document.getElementById(id).classList.remove("has-error");
       document.getElementById(id + "Err").textContent = "";
-      statusMsg.textContent = "";
       statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
     });
   });
 
-  function validate() {
-    let valid = true;
-    const name    = document.getElementById("name");
-    const email   = document.getElementById("email");
-    const phone   = document.getElementById("phone");
-    const message = document.getElementById("message");
-
-    if (!name.value.trim()) {
-      setError("name", "Name is required.");
-      valid = false;
-    }
-    if (!email.value.trim()) {
-      setError("email", "Email is required.");
-      valid = false;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-      setError("email", "Enter a valid email.");
-      valid = false;
-    }
-    if (!message.value.trim()) {
-      setError("message", "Message is required.");
-      valid = false;
-    } else if (message.value.trim().length < 10) {
-      setError("message", "Message is too short.");
-      valid = false;
-    }
-    return valid;
+  function setErr(id, msg) {
+    document.getElementById(id).classList.add("has-error");
+    document.getElementById(id + "Err").textContent = msg;
   }
 
-  function setError(id, msg) {
-    const el = document.getElementById(id);
-    el.classList.add("error");
-    document.getElementById(id + "Err").textContent = msg;
+  function validate() {
+    let ok = true;
+    const name    = document.getElementById("name").value.trim();
+    const email   = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+    if (!name)    { setErr("name",    "Name is required."); ok = false; }
+    if (!email)   { setErr("email",   "Email is required."); ok = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr("email", "Enter a valid email."); ok = false; }
+    if (!message) { setErr("message", "Message is required."); ok = false; }
+    else if (message.length < 10) { setErr("message", "Message is too short."); ok = false; }
+    return ok;
   }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
-    // Loading state
     submitBtn.disabled = true;
     submitBtn.classList.add("loading");
-    submitBtn.querySelector(".btn-text").textContent = "Sending…";
-    statusMsg.textContent = "";
-    statusMsg.className = "status-msg";
+    submitBtn.querySelector(".btn-label").textContent = "Sending...";
 
     const payload = {
       name:    document.getElementById("name").value.trim(),
@@ -598,27 +714,21 @@
     };
 
     try {
-      const res  = await fetch(WORKER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const res  = await fetch(WORKER_URL, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload) });
       const data = await res.json();
-
       if (res.ok && data.success) {
-        // Show success
         form.style.display = "none";
-        successOverlay.classList.add("show");
+        successState.classList.add("show");
       } else {
-        throw new Error(data.error || "Something went wrong.");
+        throw new Error(data.error || "Something went wrong. Please try again.");
       }
     } catch (err) {
-      statusMsg.textContent = err.message;
       statusMsg.className = "status-msg error";
+      statusMsg.textContent = err.message;
     } finally {
       submitBtn.disabled = false;
       submitBtn.classList.remove("loading");
-      submitBtn.querySelector(".btn-text").textContent = "Send Message";
+      submitBtn.querySelector(".btn-label").textContent = "Send Message";
     }
   });
 
@@ -626,13 +736,13 @@
     form.reset();
     charCount.textContent = "0 / 1000";
     ["name","email","phone","message"].forEach(id => {
-      document.getElementById(id).classList.remove("error");
+      document.getElementById(id).classList.remove("has-error");
       document.getElementById(id + "Err").textContent = "";
     });
-    statusMsg.textContent = "";
     statusMsg.className = "status-msg";
+    statusMsg.textContent = "";
     form.style.display = "";
-    successOverlay.classList.remove("show");
+    successState.classList.remove("show");
   });
 </script>
 </body>
