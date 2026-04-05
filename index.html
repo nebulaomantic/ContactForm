@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0e;
+      --surface: #161616;
+      --border: #2a2a2a;
+      --border-focus: #c8a96e;
+      --text: #f0ece4;
+      --muted: #6b6560;
+      --accent: #c8a96e;
+      --accent-dim: rgba(200, 169, 110, 0.12);
+      --error: #e07070;
+      --success: #7ec8a0;
+      --radius: 2px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(200,169,110,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 10%, rgba(200,169,110,0.04) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* LEFT PANEL */
+    .left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px 80px 0;
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 6vw, 76px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .tagline {
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 300px;
+      margin-bottom: 48px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .info-item span:first-child {
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      min-width: 60px;
+    }
+
+    .divider-h {
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+      margin: 32px 0;
+    }
+
+    /* RIGHT PANEL */
+    .right {
+      padding: 80px 0 80px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-header {
+      margin-bottom: 40px;
+    }
+
+    .form-header p {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .field:nth-child(1) { animation-delay: 0.05s; }
+    .field:nth-child(2) { animation-delay: 0.10s; }
+    .field:nth-child(3) { animation-delay: 0.15s; }
+    .field:nth-child(4) { animation-delay: 0.20s; }
+    .field:nth-child(5) { animation-delay: 0.25s; }
+    .field:nth-child(6) { animation-delay: 0.30s; }
+
+    .field.full { grid-column: 1 / -1; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    label {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    label .req {
+      color: var(--accent);
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    input, textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      width: 100%;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #3a3a3a;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      box-shadow: 0 0 0 3px rgba(200,169,110,0.06);
+    }
+
+    input.error, textarea.error {
+      border-color: var(--error);
+    }
+
+    textarea {
+      resize: none;
+      height: 140px;
+      line-height: 1.7;
+    }
+
+    .field-error {
+      font-size: 10px;
+      color: var(--error);
+      letter-spacing: 0.05em;
+      min-height: 14px;
+    }
+
+    .char-count {
+      font-size: 9px;
+      color: var(--muted);
+      text-align: right;
+      letter-spacing: 0.1em;
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      gap: 20px;
+    }
+
+    button[type="submit"] {
+      background: var(--accent);
+      color: #0e0e0e;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    button[type="submit"]:hover:not(:disabled) {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    button[type="submit"]:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.2s;
+    }
+
+    .spinner {
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid rgba(0,0,0,0.3);
+      border-top-color: #0e0e0e;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    button.loading .spinner { display: block; }
+    button.loading .btn-text { opacity: 0.6; }
+
+    .status-msg {
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      line-height: 1.6;
+      flex: 1;
+      min-height: 20px;
+    }
+
+    .status-msg.success { color: var(--success); }
+    .status-msg.error   { color: var(--error); }
+
+    /* Success state overlay on form */
+    .success-overlay {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 16px;
+      padding: 40px 0;
+    }
+
+    .success-overlay.show { display: flex; }
+
+    .check-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--success);
+      font-size: 20px;
+      animation: scaleIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .success-overlay h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--text);
+    }
+
+    .success-overlay p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .reset-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: var(--radius);
+      margin-top: 8px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .page {
+        grid-template-columns: 1fr;
+        padding: 0 24px;
+      }
+
+      .left {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 60px 0 40px;
+      }
+
+      .right {
+        padding: 40px 0 60px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- LEFT -->
+  <aside class="left">
+    <div class="eyebrow">Get in Touch</div>
+    <h1>Let's<br/><em>talk.</em></h1>
+    <p class="tagline">
+      Have a project in mind, a question, or just want to say hello?
+      Fill in the form and I'll get back to you.
+    </p>
+    <div class="divider-h"></div>
+    <div class="contact-info">
+      <div class="info-item">
+        <span>Email</span>
+        <span>myselfnebuladhital@gmail.com</span>
+      </div>
+      <div class="info-item">
+        <span>Based</span>
+        <span>Kathmandu, Nepal</span>
+      </div>
+      <div class="info-item">
+        <span>Reply</span>
+        <span>Within 24 hours</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT -->
+  <main class="right">
+    <div class="form-header">
+      <p>Send a message</p>
+    </div>
+
+    <!-- FORM -->
+    <form id="contactForm" novalidate>
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="name">Name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name"/>
+          <span class="field-error" id="nameErr"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email"/>
+          <span class="field-error" id="emailErr"></span>
+        </div>
+
+        <div class="field full">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="+977 98XXXXXXXX" autocomplete="tel"/>
+          <span class="field-error" id="phoneErr"></span>
+        </div>
+
+        <div class="field full">
+          <label for="message">Message <span class="req">*</span></label>
+          <textarea id="message" name="message" placeholder="Tell me what's on your mind…" maxlength="1000"></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="field-error" id="messageErr"></span>
+            <span class="char-count" id="charCount">0 / 1000</span>
+          </div>
+        </div>
+
+        <div class="field full">
+          <div class="submit-row">
+            <span class="status-msg" id="statusMsg"></span>
+            <button type="submit" id="submitBtn">
+              <div class="btn-inner">
+                <div class="spinner"></div>
+                <span class="btn-text">Send Message</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+    <!-- SUCCESS OVERLAY -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="check-icon">✓</div>
+      <h3>Message sent.</h3>
+      <p>Thanks for reaching out. I'll be in touch<br/>within 24 hours.</p>
+      <button class="reset-btn" id="resetBtn">← Send another</button>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const WORKER_URL = "https://little-pine-00f8.dhitalnebula.workers.dev/";
+
+  const form       = document.getElementById("contactForm");
+  const submitBtn  = document.getElementById("submitBtn");
+  const statusMsg  = document.getElementById("statusMsg");
+  const charCount  = document.getElementById("charCount");
+  const msgArea    = document.getElementById("message");
+  const successOverlay = document.getElementById("successOverlay");
+  const resetBtn   = document.getElementById("resetBtn");
+
+  // Char counter
+  msgArea.addEventListener("input", () => {
+    const len = msgArea.value.length;
+    charCount.textContent = `${len} / 1000`;
+    charCount.style.color = len > 900 ? "var(--error)" : "var(--muted)";
+  });
+
+  // Clear error on input
+  ["name","email","phone","message"].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", () => {
+      el.classList.remove("error");
+      document.getElementById(id + "Err").textContent = "";
+      statusMsg.textContent = "";
+      statusMsg.className = "status-msg";
+    });
+  });
+
+  function validate() {
+    let valid = true;
+    const name    = document.getElementById("name");
+    const email   = document.getElementById("email");
+    const phone   = document.getElementById("phone");
+    const message = document.getElementById("message");
+
+    if (!name.value.trim()) {
+      setError("name", "Name is required.");
+      valid = false;
+    }
+    if (!email.value.trim()) {
+      setError("email", "Email is required.");
+      valid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      setError("email", "Enter a valid email.");
+      valid = false;
+    }
+    if (!message.value.trim()) {
+      setError("message", "Message is required.");
+      valid = false;
+    } else if (message.value.trim().length < 10) {
+      setError("message", "Message is too short.");
+      valid = false;
+    }
+    return valid;
+  }
+
+  function setError(id, msg) {
+    const el = document.getElementById(id);
+    el.classList.add("error");
+    document.getElementById(id + "Err").textContent = msg;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    // Loading state
+    submitBtn.disabled = true;
+    submitBtn.classList.add("loading");
+    submitBtn.querySelector(".btn-text").textContent = "Sending…";
+    statusMsg.textContent = "";
+    statusMsg.className = "status-msg";
+
+    const payload = {
+      name:    document.getElementById("name").value.trim(),
+      email:   document.getElementById("email").value.trim(),
+      phone:   document.getElementById("phone").value.trim(),
+      message: document.getElementById("message").value.trim(),
+    };
+
+    try {
+      const res  = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        // Show success
+        form.style.display = "none";
+        successOverlay.classList.add("show");
+      } else {
+        throw new Error(data.error || "Something went wrong.");
+      }
+    } catch (err) {
+      statusMsg.textContent = err.message;
+      statusMsg.className = "status-msg error";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove("loading");
+      submitBtn.querySelector(".btn-text").textContent = "Send Message";
+    }
+  });
+
+  resetBtn.addEventListener("click", () => {
+    form.reset();
+    charCount.textContent = "0 / 1000";
+    ["name","email","phone","message"].forEach(id => {
+      document.getElementById(id).classList.remove("error");
+      document.getElementById(id + "Err").textContent = "";
+    });
+    statusMsg.textContent = "";
+    statusMsg.className = "status-msg";
+    form.style.display = "";
+    successOverlay.classList.remove("show");
+  });
+</script>
+</body>
+</html>
